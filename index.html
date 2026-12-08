@@ -41,7 +41,6 @@ a{color:var(--terra)}
 #intro .bar{width:min(280px,70vw);height:4px;background:rgba(250,243,231,.25);border-radius:99px;margin-top:34px;overflow:hidden;animation:rise .9s .7s both}
 #intro .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;animation:fill 3.4s .3s ease forwards}
 #intro.quick .bar i{animation-duration:.9s}
-
 @keyframes fill{to{width:100%}}
 #intro .skip{position:absolute;bottom:26px;right:26px;font-size:13px;font-weight:600;color:#f0d9ae;border:1px solid rgba(240,217,174,.5);padding:9px 16px;border-radius:99px;background:rgba(0,0,0,.15)}
 /* ---------- header ---------- */
@@ -74,7 +73,6 @@ nav.chips a:hover{color:var(--terra);border-color:var(--terra)}
 .due-row .pot svg{width:22px;height:22px}
 .due-row .nm{font-weight:700;font-size:15px}
 .due-row .sub{font-size:12.5px;color:var(--ink2)}
-
 .pill{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;white-space:nowrap}
 .pill.overdue{background:var(--danger-bg);color:var(--danger)}
 .pill.today{background:#fbeed3;color:#8a5a12}
@@ -114,7 +112,6 @@ section.block{padding:44px 0 8px}
 .water-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px}
 .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
 .card-actions .btn{flex:1;justify-content:center}
-
 .linklike{font-size:13px;font-weight:700;color:var(--terra);text-decoration:underline;text-underline-offset:3px}
 /* sow strip */
 .sow-card{flex:0 0 238px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
@@ -157,7 +154,6 @@ section.block{padding:44px 0 8px}
 .lib-card h3{font-size:18px}
 .lib-card .meta{margin:8px 0 10px}
 .lib-card p{font-size:13.5px;color:var(--ink2)}
-
 .searchbar{display:flex;gap:10px;margin-top:16px}
 .searchbar input{flex:1;padding:12px 15px;border:1px solid var(--line2);border-radius:99px;background:#fff;outline:none}
 .searchbar input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(192,95,46,.15)}
@@ -193,7 +189,6 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
 .drawer .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0}
 .drawer .kv dt{font-weight:700;color:var(--ink2)}
 .drawer .close-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);font-size:18px;line-height:1;display:grid;place-items:center;background:var(--card)}
-
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:150;background:var(--ink);color:#faf3e7;font-size:14px;font-weight:600;padding:13px 20px;border-radius:99px;box-shadow:var(--shadow);opacity:0;transition:all .35s ease;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
 #coach{position:fixed;inset:0;z-index:130;display:none;align-items:flex-end;justify-content:center;background:rgba(43,29,18,.45);padding:20px}
@@ -245,7 +240,7 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
     <nav class="chips" aria-label="Sections">
       <a href="#today">Today</a><a href="#shelf">My plants</a><a href="#sow">Sow in December</a><a href="#doctor">Plant doctor</a><a href="#journal">Journal</a><a href="#library">Library</a>
 
-    </nav>
+  </nav>
   </div>
 </header>
 
@@ -293,4 +288,64 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
   </section>
 
   <section class="block wrap" id="sow">
+    <div class="sec-head">
+      <div><span class="eyebrow">Sow now &middot; December</span><h2>What to sow this month</h2></div>
+      <p class="helper">Sourced from this week's December sowing guides for India. Leafy greens are ready in 25–45 days; roots and peas take 60–90 days.</p>
+    </div>
+    <div class="rail" id="sowRail"></div>
+    <p class="helper" style="margin-top:2px">Tip: in the north, cover beds on frosty nights and bring nursery trays indoors. In the south, December is still warm enough for almost everything above.</p>
+  </section>
+
+  <section class="block wrap" id="doctor">
+    <div class="sec-head">
+      <div><span class="eyebrow">Plant doctor</span><h2>Something looks off?</h2></div>
+      <p class="helper">Pick the symptom you see. These are the commonest balcony-plant problems in Indian winters — not a substitute for a nursery visit if it spreads fast.</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3>Pick a symptom</h3>
+        <p class="helper">Tap the one that matches your plant best.</p>
+        <div class="symptom-grid" id="symptomGrid"></div>
+      </div>
+      <div class="panel">
+        <h3>What it usually means</h3>
+        <p class="helper" id="diagHint">Choose a symptom on the left and the likely cause, fix and prevention appear here.</p>
+        <div class="diagnosis" id="diagnosis" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Winter rules</span><h2>Five rules for December</h2></div>
+      <p class="helper">Winter asks balcony gardeners to do less, not more. These five habits keep plants alive through the coldest stretch.</p>
+    </div>
+    <div class="rules" id="rulesGrid"></div>
+  </section>
+
+  <section class="block wrap" id="journal">
+    <div class="sec-head">
+      <div><span class="eyebrow">Growth journal</span><h2>Notes from the balcony</h2></div>
+      <p class="helper">A line a day is enough. The journal is how you learn what your own balcony likes.</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3>Add a note</h3>
+        <p class="helper">Watering, feeding, sowing, repotting — or just something you noticed.</p>
+        <form class="journal-form" id="journalForm">
+          <select id="jPlant" aria-label="Plant"></select>
+          <select id="jType" aria-label="Entry type"><option value="Watered">Watered</option><option value="Fed">Fed</option><option value="Pruned">Pruned</option><option value="Sowed">Sowed</option><option value="Repotted">Repotted</option><option value="Noticed">Noticed</option></select>
+          <textarea id="jNote" placeholder="What happened? e.g. First marigold bud opened" maxlength="180" required></textarea>
+          <button class="btn btn-terra" type="submit">Save to journal</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Recent entries</h3>
+        <p class="helper">Newest first. Entries live only on this device.</p>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="library">
     <div class="sec-head">
