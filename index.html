@@ -722,3 +722,65 @@ $("waterAllBtn").addEventListener("click",waterAllDue);
 
 $("addPlantForm").addEventListener("submit",function(e){
   e.preventDefault();
+  var name=$("npName").value.trim();
+  if(!name) return;
+  state.plants.push({id:"p"+Date.now(),name:name,kind:$("npKind").value,light:$("npLight").value,water:+$("npWater").value,last:todayStr(),note:"Added by you."});
+  state.journal.unshift({date:todayStr(),plant:name,type:"Noticed",note:"Added "+name+" to the shelf."});
+  save(); renderAll();
+  $("npName").value="";
+  toast(name+" added — first watering is today, so it starts fresh.");
+  var sh=document.getElementById("shelf");
+  if(sh && typeof sh.scrollIntoView==="function"){ try{ sh.scrollIntoView({behavior:"smooth"});}catch(e){}}
+});
+$("journalForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var note=$("jNote").value.trim();
+  if(!note) return;
+  state.journal.unshift({date:todayStr(),plant:$("jPlant").value||"Garden",type:$("jType").value,note:note});
+  save(); renderJournal();
+  $("jNote").value="";
+  toast("Saved to your journal.");
+});
+$("libSearch").addEventListener("input",renderLibrary);
+
+$("copyBtn").addEventListener("click",function(){
+  var t=todayStr();
+  var lines=["My balcony garden — "+t,"Plants: "+state.plants.length+" · Watering streak: "+streak()+" days"];
+  state.plants.forEach(function(p){ lines.push("• "+p.name+" — "+statusOf(p).label.toLowerCase()+", next due "+fmtD(nextDue(p)));});
+  if(state.sowings.length) lines.push("Sowing this month: "+state.sowings.join(", "));
+  var text=lines.join("\n");
+  function done(){ toast("Garden summary copied.");}
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done();});}
+  else { fallbackCopy(text); done();}
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+}
+$("removeSamplesBtn").addEventListener("click",function(){
+  if(!state.samples){ toast("Samples are already removed."); return;}
+  var seededSowings=["Spinach (Palak)","Methi (Fenugreek)"];
+  state.plants=state.plants.filter(function(p){return!p.sample;});
+  state.journal=state.journal.filter(function(j){return!j.sample;});
+  state.sowings=state.sowings.filter(function(s){return seededSowings.indexOf(s)===-1;});
+  state.samples=false;
+  save(); renderAll();
+  toast("Sample plants removed — your shelf is empty and ready for your own plants.");
+});
+var eraseArmed=false;
+$("eraseBtn").addEventListener("click",function(){
+  if(!eraseArmed){ eraseArmed=true; $("eraseBtn").textContent="Tap again to erase everything"; setTimeout(function(){eraseArmed=false;$("eraseBtn").textContent="Erase everything";},3500); return;}
+  try{ localStorage.removeItem(KEY);}catch(e){}
+  state=seedState(); state.plants=[]; state.journal=[]; state.sowings=[]; state.waterLog=[]; state.samples=false;
+  save(); renderAll(); closeDrawer();
+  $("eraseBtn").textContent="Erase everything";
+  toast("Everything erased. Fresh start.");
+});
+
+/* ---- intro ---- */
+var intro=$("intro");
+var seen=false;
+try{ seen=!!localStorage.getItem(SEEN);}catch(e){}
+if(seen){ intro.classList.add("quick");}
+var introDone=false;
