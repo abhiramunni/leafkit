@@ -673,3 +673,52 @@ function waterAllDue(){
   toast(due.length+(due.length===1?" plant":" plants")+" watered. Streak: "+streak()+" days.");
 }
 function openDrawer(id){
+  var p=null; state.plants.forEach(function(x){ if(x.id===id) p=x; });
+  if(!p) return;
+  var st=statusOf(p);
+  $("drawerSheet").innerHTML=
+    '<button class="close-x" type="button" data-close aria-label="Close">×</button>'+
+    '<span class="eyebrow">'+esc(p.kind)+' · '+esc(p.light)+'</span>'+
+    '<h2>'+esc(p.name)+'</h2><p class="helper">'+esc(p.note||"")+'</p>'+
+    '<dl class="kv"><dt>Water every</dt><dd>'+p.water+' days</dd><dt>Last watered</dt><dd>'+fmtD(p.last)+'</dd><dt>Next due</dt><dd>'+fmtD(nextDue(p))+' ('+st.label.toLowerCase()+')</dd><dt>Light</dt><dd>'+esc(p.light)+'</dd></dl>'+
+    '<p class="helper">Winter note: in December this plant drinks less than in summer. Always check the top 2 cm of soil before watering.</p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-terra" type="button" data-water="'+p.id+'">Water now</button>'+
+    '<button class="btn btn-ghost" type="button" data-feed="'+p.id+'">Log feeding</button>'+
+    '<button class="btn btn-ghost" type="button" data-remove-plant="'+p.id+'">Remove plant</button></div>';
+  $("drawer").classList.add("open");
+}
+function closeDrawer(){ $("drawer").classList.remove("open"); }
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-water],[data-open],[data-sow],[data-symptom],[data-lib],[data-feed],[data-remove-plant],[data-close]");
+  if(!t) return;
+  if(t.hasAttribute("data-water")){ waterPlant(t.getAttribute("data-water")); closeDrawer(); }
+  else if(t.hasAttribute("data-open")){ openDrawer(t.getAttribute("data-open")); }
+  else if(t.hasAttribute("data-sow")){
+    var name=t.getAttribute("data-sow");
+    var i=state.sowings.indexOf(name);
+    if(i===-1){ state.sowings.push(name); toast(name+" added to your sowing list."); }
+    else { state.sowings.splice(i,1); toast(name+" removed from your sowing list."); }
+    save(); renderSow(); renderJournal();
+  }
+  else if(t.hasAttribute("data-symptom")){ showDiagnosis(t.getAttribute("data-symptom")); }
+  else if(t.hasAttribute("data-lib")){
+    var nm=t.getAttribute("data-lib");
+    var lib=null; LIBRARY.forEach(function(x){ if(x.name===nm) lib=x; });
+    if(lib){ state.plants.push({id:"p"+Date.now(),name:lib.name.split(" (")[0],kind:lib.kind,light:lib.light,water:lib.water,last:todayStr(),note:lib.tip}); save(); renderAll(); toast(lib.name.split(" (")[0]+" added to your shelf."); }
+  }
+  else if(t.hasAttribute("data-feed")){
+    var fp=null; state.plants.forEach(function(x){ if(x.id===t.getAttribute("data-feed")) fp=x; });
+    if(fp){ state.journal.unshift({date:todayStr(),plant:fp.name,type:"Fed",note:"Fed "+fp.name+" — light winter feed."}); save(); renderJournal(); closeDrawer(); toast("Feeding logged for "+fp.name+"."); }
+  }
+  else if(t.hasAttribute("data-remove-plant")){
+    var rp=t.getAttribute("data-remove-plant");
+    state.plants=state.plants.filter(function(x){return x.id!==rp;});
+    save(); renderAll(); closeDrawer(); toast("Plant removed.");
+  }
+  else if(t.hasAttribute("data-close")){ closeDrawer(); }
+});
+$("waterAllBtn").addEventListener("click",waterAllDue);
+
+$("addPlantForm").addEventListener("submit",function(e){
+  e.preventDefault();
