@@ -613,3 +613,63 @@ function renderJournal(){
   state.plants.forEach(function(p){ sel.appendChild(el('<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>')); });
   SOW.forEach(function(s){ if(state.sowings.indexOf(s.name)!==-1) sel.appendChild(el('<option value="'+esc(s.name)+'">'+esc(s.name)+' (sowing)</option>')); });
   var tl=$("timeline"); tl.innerHTML="";
+  if(state.journal.length===0){ tl.appendChild(el('<p class="helper">No entries yet — add your first note and it will show up here.</p>')); return; }
+  state.journal.slice(0,8).forEach(function(j){
+    tl.appendChild(el('<div class="tl-item"><span class="date">'+fmtD(j.date)+' · '+esc(j.plant)+'</span> <span class="tag-type">'+esc(j.type)+'</span><h4>'+esc(j.note)+'</h4></div>'));
+  });
+}
+
+/* ---- render: library ---- */
+function renderLibrary(){
+  var q=($("libSearch").value||"").toLowerCase();
+  var grid=$("libGrid"); grid.innerHTML="";
+  var shown=0;
+  LIBRARY.forEach(function(l){
+    var hay=(l.name+" "+l.kind+" "+l.light+" "+l.diff+" "+l.tip).toLowerCase();
+    if(q && hay.indexOf(q)===-1) return;
+    shown++;
+    var mine=state.plants.some(function(p){return p.name.toLowerCase()===l.name.split(" (")[0].toLowerCase();});
+    grid.appendChild(el('<article class="lib-card"><span class="eyebrow">'+esc(l.kind)+' · '+esc(l.diff)+'</span><h3>'+esc(l.name)+'</h3>'+
+      '<div class="meta"><span class="chip">'+SUN_SVG+esc(l.light)+'</span><span class="chip">'+DROP_SVG+'Every '+l.water+' days</span></div>'+
+      '<p>'+esc(l.tip)+'</p>'+
+      '<button class="btn '+(mine?"btn-ghost":"btn-terra")+' btn-sm" type="button" data-lib="'+esc(l.name)+'" style="margin-top:12px" '+(mine?"disabled":"")+'>'+(mine?"Already on your shelf":"Add to my plants")+'</button></article>'));
+  });
+  if(shown===0){ grid.appendChild(el('<div class="empty" style="grid-column:1/-1"><h3>Nothing matches “'+esc($("libSearch").value)+'”</h3><p>Try a simpler word — “sun”, “easy”, “mint” or “indoor”.</p></div>')); }
+}
+
+/* ---- render: stats ---- */
+function renderStats(){
+  var t=todayStr();
+  var weekAgo=addDays(t,-6);
+  var weekCount=state.waterLog.filter(function(d){return d>=weekAgo && d<=t;}).length;
+  var due=state.plants.filter(function(p){return dueIn(p)<=0;}).length;
+  var stats=[
+    {v:state.plants.length,l:"plants on your shelf"},
+    {v:due,l:due===1?"needs water today":"need water today"},
+    {v:streak(),l:"day watering streak"},
+    {v:weekCount,l:"waterings in the last 7 days"}
+  ];
+  var g=$("statsGrid"); g.innerHTML="";
+  stats.forEach(function(s){ g.appendChild(el('<div class="stat"><div class="v">'+s.v+'</div><div class="l">'+esc(s.l)+'</div></div>')); });
+}
+
+function renderAll(){ renderToday(); renderShelf(); renderSow(); renderDoctor(); renderRules(); renderJournal(); renderLibrary(); renderStats(); }
+
+/* ---- actions ---- */
+function waterPlant(id,quiet){
+  var p=null; state.plants.forEach(function(x){ if(x.id===id) p=x; });
+  if(!p) return;
+  var t=todayStr();
+  p.last=t;
+  if(state.waterLog.indexOf(t)===-1) state.waterLog.push(t);
+  state.journal.unshift({date:t,plant:p.name,type:"Watered",note:"Watered "+p.name+" in the morning."});
+  save(); renderAll();
+  if(!quiet) toast(p.name+" watered — next due "+fmtD(nextDue(p))+".");
+}
+function waterAllDue(){
+  var due=state.plants.filter(function(p){return dueIn(p)<=0;});
+  if(due.length===0) return;
+  due.forEach(function(p){ waterPlant(p.id,true); });
+  toast(due.length+(due.length===1?" plant":" plants")+" watered. Streak: "+streak()+" days.");
+}
+function openDrawer(id){
