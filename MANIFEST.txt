@@ -1,0 +1,8 @@
+LeafKit — manifest (Tue 8 Dec 2026)
+index.html 58269 bytes sha256 56a920465b03948c7b6b1183a08bc993a4b9488f7e07a24da0cf14357a63e575
+leafkit-hero.webp 442092 bytes
+leafkit-flatlay.webp 786492 bytes
+README.md 3551 bytes
+qa-test.js 9685 bytes — 71/71 jsdom assertions, node --check OK
+favicon.svg, .nojekyll, LICENSE (MIT), 404.html, robots.txt
+pubchunks p01-p19 rejoin byte-identical to index.html
