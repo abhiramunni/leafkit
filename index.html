@@ -784,3 +784,55 @@ var seen=false;
 try{ seen=!!localStorage.getItem(SEEN);}catch(e){}
 if(seen){ intro.classList.add("quick");}
 var introDone=false;
+function dismissIntro(){
+  if(introDone) return; introDone=true;
+  intro.classList.add("hide");
+  try{ localStorage.setItem(SEEN,"1"); }catch(e){}
+  setTimeout(function(){ intro.remove(); },700);
+  maybeCoach();
+}
+$("introSkip").addEventListener("click",dismissIntro);
+intro.addEventListener("click",function(e){ if(e.target===intro) dismissIntro(); });
+setTimeout(dismissIntro, seen?1300:4200);
+
+/* ---- coach ---- */
+var COACH=[
+ {t:"Your watering queue",x:"Plants due today sit at the top of the page. Tap “Water” and LeafKit resets the countdown for that plant."},
+ {t:"The shelf",x:"Every plant has its own card — light, watering rhythm and next due date. Tap Details for the full care card."},
+ {t:"Sow in December",x:"December is India's kindest sowing month. Pick what to sow, add it to your list, and LeafKit reminds you it is on the way."}
+];
+var coachStep=0, coachShown=false;
+function maybeCoach(){
+  if(coachShown) return;
+  var done=false;
+  try{ done=!!localStorage.getItem("leafkit-coach"); }catch(e){}
+  if(done) return;
+  coachShown=true;
+  showCoach(0);
+}
+function showCoach(i){
+  coachStep=i;
+  $("coachStep").textContent=(i+1)+" of 3";
+  $("coachTitle").textContent=COACH[i].t;
+  $("coachText").textContent=COACH[i].x;
+  $("coachNext").textContent = i===2 ? "Done" : "Next";
+  var dots=$("coachDots").children;
+  for(var k=0;k<dots.length;k++){ dots[k].classList.toggle("on",k===i); }
+  $("coach").classList.add("open");
+}
+function closeCoach(){
+  $("coach").classList.remove("open");
+  try{ localStorage.setItem("leafkit-coach","1"); }catch(e){}
+}
+$("coachNext").addEventListener("click",function(){
+  if(coachStep>=2){ closeCoach(); } else { showCoach(coachStep+1); }
+});
+$("coachSkip").addEventListener("click",closeCoach);
+$("coach").addEventListener("click",function(e){ if(e.target===$("coach")) closeCoach(); });
+
+/* ---- init ---- */
+renderAll();
+})();
+</script>
+</body>
+</html>
