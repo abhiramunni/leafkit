@@ -74,3 +74,43 @@ nav.chips a:hover{color:var(--terra);border-color:var(--terra)}
 .due-row .pot svg{width:22px;height:22px}
 .due-row .nm{font-weight:700;font-size:15px}
 .due-row .sub{font-size:12.5px;color:var(--ink2)}
+
+.pill{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.pill.overdue{background:var(--danger-bg);color:var(--danger)}
+.pill.today{background:#fbeed3;color:#8a5a12}
+.pill.soon{background:var(--sage-bg);color:#5c6b3c}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:10px 16px;border-radius:99px;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 6px 16px rgba(192,95,46,.35)}
+.btn-terra:hover{background:var(--terra-d)}
+.btn-ghost{border-color:var(--line2);color:var(--ink);background:var(--card)}
+.btn-ghost:hover{border-color:var(--terra);color:var(--terra)}
+.btn-sm{padding:8px 13px;font-size:13px}
+.streak-box{background:linear-gradient(150deg,#3a2a18,#6b4423);color:#f7ead2;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.streak-box .big{font-family:Fraunces,serif;font-size:44px;font-weight:700;line-height:1;color:#fff}
+.streak-box .big span{font-size:18px;color:var(--gold)}
+.streak-dots{display:flex;gap:6px;margin-top:6px}
+.streak-dots i{width:22px;height:8px;border-radius:99px;background:rgba(247,234,210,.25)}
+.streak-dots i.on{background:var(--gold)}
+/* ---------- sections ---------- */
+section.block{padding:44px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px}
+.sec-head h2{font-size:30px}
+.sec-head p{max-width:520px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 20px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.plant-card{flex:0 0 272px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.plant-card .top{height:118px;position:relative;background:linear-gradient(140deg,#e9d9b8,#d9a05b 55%,#b96a35);display:flex;align-items:flex-end;padding:14px}
+.plant-card .top .glyph{width:64px;height:64px;border-radius:18px;background:rgba(255,253,246,.92);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.plant-card .top .glyph svg{width:38px;height:38px}
+.plant-card .top .status{position:absolute;top:12px;right:12px}
+.plant-card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.plant-card h3{font-size:20px}
+.plant-card .meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);padding:5px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
+.chip svg{width:13px;height:13px}
+.water-meter{height:8px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.water-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.card-actions .btn{flex:1;justify-content:center}
