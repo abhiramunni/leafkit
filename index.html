@@ -193,3 +193,54 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
 .drawer .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0}
 .drawer .kv dt{font-weight:700;color:var(--ink2)}
 .drawer .close-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);font-size:18px;line-height:1;display:grid;place-items:center;background:var(--card)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:150;background:var(--ink);color:#faf3e7;font-size:14px;font-weight:600;padding:13px 20px;border-radius:99px;box-shadow:var(--shadow);opacity:0;transition:all .35s ease;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#coach{position:fixed;inset:0;z-index:130;display:none;align-items:flex-end;justify-content:center;background:rgba(43,29,18,.45);padding:20px}
+#coach.open{display:flex}
+#coach .card{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow);animation:rise .35s ease both}
+#coach h3{font-size:22px;margin:4px 0 6px}
+#coach p{font-size:14.5px;color:var(--ink2)}
+#coach .row{display:flex;gap:10px;margin-top:18px}
+#coach .dots{display:flex;gap:6px;align-items:center;margin-left:auto}
+#coach .dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+#coach .dots i.on{background:var(--terra)}
+.empty{border:1.5px dashed var(--line2);border-radius:var(--r);padding:30px 22px;text-align:center;color:var(--ink2);font-size:14.5px}
+.empty h3{font-size:20px;color:var(--ink);margin-bottom:4px}
+@media (max-width:860px){
+  .today-inner{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .rules{grid-template-columns:repeat(2,1fr)}
+  .lib-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  form.add-plant{grid-template-columns:1fr 1fr}
+  .hero .photo{height:360px}
+}
+@media (max-width:560px){
+  .lib-grid{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  form.add-plant{grid-template-columns:1fr}
+  form.journal-form{grid-template-columns:1fr}
+  .hero .photo{height:320px}
+  .today-card{margin-top:-46px}
+  nav.chips{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome to LeafKit">
+  <svg class="sprout" viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 78V52" stroke="#e8b64c" stroke-width="5" stroke-linecap="round"/><path d="M48 56C48 38 34 28 16 30c2 16 14 26 32 26z" fill="#7d8b5a"/><path d="M48 50C48 34 60 24 80 26c-2 14-12 24-32 24z" fill="#a8b878"/><path d="M20 78h56" stroke="#e8b64c" stroke-width="5" stroke-linecap="round"/></svg>
+  <h1>LeafKit</h1>
+  <p class="tag">Your balcony garden, looked after.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 13C12 8 8 5 3 5.5 4 10 8 13 12 13z" fill="#fff"/><path d="M12 11c0-4 3-6.5 8-6-1 4.5-4 6.5-8 6z" fill="#ffe9c4"/></svg></span>LeafKit</a>
+    <nav class="chips" aria-label="Sections">
+      <a href="#today">Today</a><a href="#shelf">My plants</a><a href="#sow">Sow in December</a><a href="#doctor">Plant doctor</a><a href="#journal">Journal</a><a href="#library">Library</a>
