@@ -470,3 +470,49 @@ var RULES=[
  {n:"01",t:"Water less, not more",p:"Winter soil stays damp far longer. Most plants need water once every 7–10 days now. The finger test — dry 2 cm down — beats any calendar."},
  {n:"02",t:"Chase the low sun",p:"December sun travels lower, so a July spot can be shade by now. Shift pots to the balcony edge or the sunniest corner; south- and west-facing win."},
  {n:"03",t:"Stop feeding till spring",p:"Fertiliser pushes soft new growth that winter cold kills. Hold all feeding from the first cold spell until fresh leaves appear."},
+ {n:"04",t:"Lift pots off cold floors",p:"Terracotta and ceramic conduct cold straight from a concrete floor to the roots. A wooden board, coir mat or folded jute bag insulates them."},
+ {n:"05",t:"Prune only the dead",p:"Trim yellowed leaves and dead stems cleanly, but leave the rest. Heavy pruning now creates wounds and tender shoots that freeze easily."}
+];
+
+function seedState(){
+  var t=todayStr();
+  return {
+    samples:true,
+    plants:[
+      {id:"p1",name:"Tulsi",kind:"Herb",light:"Full sun",water:3,last:"2026-12-06",note:"On the sunny ledge. Pinch the top leaves for chai.",sample:true},
+      {id:"p2",name:"Curry Leaf",kind:"Herb",light:"Full sun",water:4,last:"2026-12-04",note:"Growing fast since the sunny-corner move.",sample:true},
+      {id:"p3",name:"Money Plant",kind:"Indoor",light:"Bright indirect",water:7,last:"2026-12-02",note:"Trailing along the railing. Cuttings root in water.",sample:true},
+      {id:"p4",name:"Snake Plant",kind:"Indoor",light:"Low light",water:14,last:"2026-11-26",note:"The corner plant. Hates wet feet — water sparingly.",sample:true},
+      {id:"p5",name:"Marigold",kind:"Flower",light:"Full sun",water:2,last:"2026-12-06",note:"Orange blooms opening. Deadhead spent flowers.",sample:true},
+      {id:"p6",name:"Aloe Vera",kind:"Indoor",light:"Bright indirect",water:10,last:"2026-11-27",note:"Thick leaves, barely drinks in winter.",sample:true}
+    ],
+    sowings:["Spinach (Palak)","Methi (Fenugreek)"],
+    waterLog:["2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07"],
+    journal:[
+      {date:"2026-12-06",plant:"Marigold",type:"Noticed",note:"First orange bud opened — two more coming behind it.",sample:true},
+      {date:"2026-12-06",plant:"Tulsi",type:"Watered",note:"Watered in the morning; soil was dry two fingers down.",sample:true},
+      {date:"2026-12-04",plant:"Curry Leaf",type:"Noticed",note:"Moved to the sunny corner — the December sun misses the old spot now.",sample:true},
+      {date:"2026-12-02",plant:"Money Plant",type:"Repotted",note:"Moved into the bigger terracotta pot with fresh soil and compost.",sample:true},
+      {date:"2026-11-30",plant:"Methi (Fenugreek)",type:"Sowed",note:"Sowed a tray of methi seeds. Expect sprouts in 4–5 days.",sample:true}
+    ]
+  };
+}
+var state;
+try{ state=JSON.parse(localStorage.getItem(KEY))||seedState(); }catch(e){ state=seedState(); }
+if(!state||!Array.isArray(state.plants)){ state=seedState(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+save();
+
+/* ---- date helpers on state ---- */
+function nextDue(p){ return addDays(p.last,p.water); }
+function dueIn(p){ return dayDiff(nextDue(p),todayStr()); }
+function statusOf(p){
+  var d=dueIn(p);
+  if(d<0) return {key:"overdue",label:"Overdue "+(-d)+" day"+(-d===1?"":"s"),pill:"pill overdue"};
+  if(d===0) return {key:"today",label:"Due today",pill:"pill today"};
+  if(d===1) return {key:"soon",label:"Due tomorrow",pill:"pill soon"};
+  return {key:"ok",label:"Due in "+d+" days",pill:"pill soon"};
+}
+function wateredTodayCount(){ var t=todayStr(); return state.waterLog.filter(function(d){return d===t;}).length; }
+function streak(){
+  var n=0, d=todayStr();
