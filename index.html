@@ -516,3 +516,47 @@ function statusOf(p){
 function wateredTodayCount(){ var t=todayStr(); return state.waterLog.filter(function(d){return d===t;}).length; }
 function streak(){
   var n=0, d=todayStr();
+  if(state.waterLog.indexOf(d)===-1){ d=addDays(d,-1); }
+  while(state.waterLog.indexOf(d)!==-1){ n++; d=addDays(d,-1); }
+  return n;
+}
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+
+/* ---- render: today ---- */
+function renderToday(){
+  var t=todayStr();
+  var d=new Date();
+  $("todayDate").textContent=d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  var due=state.plants.filter(function(p){return dueIn(p)<=0;});
+  var overdue=state.plants.filter(function(p){return dueIn(p)<0;});
+  var head=$("todayHeadline"), sub=$("todaySub");
+  if(due.length===0){ head.textContent="Nothing thirsty today."; sub.textContent="All plants are watered and on schedule. Enjoy the balcony."; }
+  else if(overdue.length>0){ head.textContent=overdue.length+(overdue.length===1?" plant is overdue":" plants are overdue")+" — "+(due.length-overdue.length)+" due today."; sub.textContent="Start with the overdue one. Water in the morning so the soil dries a little before the cold night."; }
+  else { head.textContent=due.length+(due.length===1?" plant is thirsty today.":" plants are thirsty today."); sub.textContent="Watering in the morning is best in winter — the soil dries a little before the cold night."; }
+  var list=$("dueList"); list.innerHTML="";
+  var sorted=state.plants.slice().sort(function(a,b){return dueIn(a)-dueIn(b);});
+  sorted.slice(0,3).forEach(function(p){
+    var st=statusOf(p);
+    var row=el('<div class="due-row"><span class="pot">'+LEAF_SVG+'</span><div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+esc(p.kind)+' · last watered '+fmtD(p.last)+'</div></div><span class="'+st.pill+'">'+st.label+'</span><button class="btn btn-terra btn-sm" type="button" data-water="'+p.id+'">Water</button></div>');
+    list.appendChild(row);
+  });
+  var st=streak();
+  $("streakNum").textContent=st;
+  var dots=$("streakDots"); dots.innerHTML="";
+  for(var i=0;i<7;i++){ var dot=document.createElement("i"); if(i<Math.min(st,7)) dot.className="on"; dots.appendChild(dot); }
+  $("streakNote").textContent = state.waterLog.indexOf(t)!==-1 ? "Watered today — streak is safe. Nice work." : (st>0 ? "Water a plant today to keep the "+st+"-day streak going." : "Water a plant today to start a streak.");
+  $("waterAllBtn").textContent = due.length>0 ? "Water all due plants ("+due.length+")" : "All caught up";
+  $("waterAllBtn").disabled = due.length===0;
+}
+
+/* ---- render: shelf ---- */
+function renderShelf(){
+  var rail=$("plantRail"); rail.innerHTML="";
+  if(state.plants.length===0){
+    rail.appendChild(el('<div class="empty" style="flex:1"><h3>No plants yet</h3><p>Add your first plant below — pick a name, how much light it gets, and how often it drinks.</p></div>'));
+    return;
+  }
+  state.plants.forEach(function(p){
+    var st=statusOf(p);
+    var pct=Math.max(0,Math.min(100,Math.round((1-dueIn(p)/p.water)*100)));
+    var card=el(
