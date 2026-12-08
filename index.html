@@ -414,3 +414,26 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
 "use strict";
 var KEY="leafkit-v1";
 var SEEN="leafkit-seen";
+var TODAY="2026-12-08"; /* build date: Tue 8 Dec 2026 — app computes from real today at runtime */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtD(s){var d=parseD(s);return d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});}
+function dayDiff(a,b){return Math.round((parseD(a)-parseD(b))/86400000);}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+function el(html){var t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild;}
+
+var LEAF_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="#c05f2e" stroke-width="2" stroke-linecap="round"/><path d="M12 13C12 8 8 5 3 5.5 4 10 8 13 12 13z" fill="#7d8b5a"/><path d="M12 11c0-4 3-6.5 8-6-1 4.5-4 6.5-8 6z" fill="#a8b878"/></svg>';
+var DROP_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z" fill="#d99a3d"/></svg>';
+var SUN_SVG='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#e8b64c"/><g stroke="#c05f2e" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>';
+
+var LIBRARY=[
+ {name:"Tulsi (Holy Basil)",kind:"Herb",light:"Full sun",water:3,diff:"Easy",tip:"Pinch the top leaves often — it grows bushier and you get more leaves for chai."},
+ {name:"Curry Leaf",kind:"Herb",light:"Full sun",water:4,diff:"Easy",tip:"Loves sun and hates wet feet. Let the soil dry between waterings or the leaves yellow."},
+ {name:"Money Plant",kind:"Indoor",light:"Bright indirect",water:7,diff:"Very easy",tip:"Grows in water or soil. Cut a stem below a node and it roots in a week."},
+ {name:"Snake Plant",kind:"Indoor",light:"Low light",water:14,diff:"Very easy",tip:"The classic beginner plant. Overwatering kills it — in winter, once a fortnight is plenty."},
+ {name:"Marigold",kind:"Flower",light:"Full sun",water:2,diff:"Easy",tip:"December's flower. Deadhead spent blooms and it keeps flowering into February."},
+ {name:"Aloe Vera",kind:"Indoor",light:"Bright indirect",water:10,diff:"Easy",tip:"Water only when the soil is fully dry. The gel inside a thick leaf soothes minor burns."},
+ {name:"Mint (Pudina)",kind:"Herb",light:"Partial shade",water:3,diff:"Easy",tip:"Grows fast and takes over — give it its own pot, never share one."},
+ {name:"Coriander (Dhania)",kind:"Herb",light:"Full sun",water:3,diff:"Easy",tip:"Sow a small batch every two weeks for a steady supply. Cut outer leaves first."},
