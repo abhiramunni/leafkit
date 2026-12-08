@@ -349,3 +349,68 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
 
   <section class="block wrap" id="library">
     <div class="sec-head">
+
+      <div><span class="eyebrow">Plant library</span><h2>Know before you buy</h2></div>
+      <p class="helper">Twelve balcony-friendly plants for Indian homes, with honest light and water needs. Tap "Add to my plants" to start tracking one.</p>
+    </div>
+    <div class="searchbar">
+      <input id="libSearch" type="search" placeholder="Search plants — try “sun”, “easy” or “mint”" aria-label="Search the plant library">
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Your garden, at a glance</span><h2>The numbers</h2></div>
+      <p class="helper">Everything here is counted from your own plants and journal — nothing leaves this device.</p>
+    </div>
+    <div class="stats" id="statsGrid"></div>
+    <div class="band">
+      <img src="leafkit-flatlay.webp" alt="Seed packets, terracotta pots and seedlings on a wooden table" onerror="this.style.display='none'">
+      <div class="overlay">
+        <div>
+          <h2>December is the month to start.</h2>
+          <p>Seeds sown now become January seedlings and March harvests. A tray, some soil, and ten minutes is all it takes.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+      <button class="btn btn-ghost" type="button" id="copyBtn">Copy garden summary</button>
+      <button class="btn btn-ghost" type="button" id="removeSamplesBtn">Remove sample plants</button>
+      <button class="btn btn-ghost" type="button" id="eraseBtn">Erase everything</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong class="serif" style="font-size:17px">LeafKit</strong> — a balcony-garden companion. Watering intervals are starting points: always check the top 2 cm of soil first. Sowing windows are for Indian conditions in December; your balcony's sun and wind matter more than any calendar.</p>
+    <p class="muted">Made for Indian balconies &middot; Works offline &middot; No account, no tracking</p>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Plant details">
+  <div class="scrim" data-close></div>
+  <div class="sheet" id="drawerSheet"></div>
+</div>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="card">
+    <span class="eyebrow">Quick tour &middot; <span id="coachStep">1 of 3</span></span>
+    <h3 id="coachTitle">Your watering queue</h3>
+    <p id="coachText">Plants due today sit at the top of the page. Tap “Water” and LeafKit resets the countdown for that plant.</p>
+    <div class="row">
+      <button class="btn btn-ghost btn-sm" type="button" id="coachSkip">Skip tour</button>
+      <button class="btn btn-terra btn-sm" type="button" id="coachNext">Next</button>
+      <span class="dots" id="coachDots"><i class="on"></i><i></i><i></i></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* LeafKit — balcony garden companion. All data lives in localStorage; no network calls. */
+(function(){
+"use strict";
+var KEY="leafkit-v1";
+var SEEN="leafkit-seen";
