@@ -244,3 +244,53 @@ footer p{font-size:13px;color:var(--ink2);max-width:640px}
     <a class="logo" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 13C12 8 8 5 3 5.5 4 10 8 13 12 13z" fill="#fff"/><path d="M12 11c0-4 3-6.5 8-6-1 4.5-4 6.5-8 6z" fill="#ffe9c4"/></svg></span>LeafKit</a>
     <nav class="chips" aria-label="Sections">
       <a href="#today">Today</a><a href="#shelf">My plants</a><a href="#sow">Sow in December</a><a href="#doctor">Plant doctor</a><a href="#journal">Journal</a><a href="#library">Library</a>
+
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="photo"><img src="leafkit-hero.webp" alt="Terracotta pots with tulsi, curry leaf and marigold on a sunlit balcony shelf" onerror="this.style.display='none'"></div>
+    <span class="season">December &middot; Winter garden</span>
+    <div class="caption wrap">
+      <h1>Small pots. Big December.</h1>
+      <p>December is India's kindest gardening month — cool mornings, gentle sun, fewer pests. Water a little less, sow a little more, and let the balcony do the rest.</p>
+    </div>
+  </div>
+
+  <div class="today-card" id="today">
+    <div class="today-inner">
+      <div>
+        <span class="eyebrow">Today &middot; <span id="todayDate">Tue 8 Dec 2026</span></span>
+        <h2 id="todayHeadline">Two plants are thirsty today.</h2>
+        <p class="helper" id="todaySub">Watering in the morning is best in winter — the soil dries a little before the cold night.</p>
+        <div class="due-list" id="dueList"></div>
+      </div>
+      <div class="streak-box">
+        <span class="eyebrow" style="color:var(--gold)">Watering streak</span>
+        <div class="big"><span id="streakNum">5</span><span>-day streak</span></div>
+        <div class="streak-dots" id="streakDots" aria-hidden="true"></div>
+        <p style="font-size:13.5px;color:#e8d9bd" id="streakNote">Water a plant today to keep it going.</p>
+        <button class="btn btn-terra btn-sm" type="button" id="waterAllBtn" style="align-self:flex-start;margin-top:6px">Water all due plants</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="shelf">
+    <div class="sec-head">
+      <div><span class="eyebrow">My plants</span><h2>The shelf</h2></div>
+      <p class="helper">Tap a plant for its full care card. Watering dates are counted from the day you last watered — edit them any time.</p>
+    </div>
+    <div class="rail" id="plantRail"></div>
+    <form class="add-plant" id="addPlantForm">
+      <input id="npName" type="text" placeholder="Plant name — e.g. Mint" maxlength="40" required>
+      <select id="npKind" aria-label="Plant type"><option value="Herb">Herb</option><option value="Leafy green">Leafy green</option><option value="Flower">Flower</option><option value="Indoor">Indoor</option><option value="Vegetable">Vegetable</option></select>
+      <select id="npLight" aria-label="Light needs"><option value="Full sun">Full sun</option><option value="Bright indirect">Bright indirect</option><option value="Partial shade">Partial shade</option><option value="Low light">Low light</option></select>
+      <select id="npWater" aria-label="Water every"><option value="2">Water every 2 days</option><option value="3">Water every 3 days</option><option value="4">Water every 4 days</option><option value="7" selected>Water every 7 days</option><option value="10">Water every 10 days</option><option value="14">Water every 14 days</option></select>
+      <button class="btn btn-terra" type="submit">Add plant</button>
+    </form>
+  </section>
+
+  <section class="block wrap" id="sow">
+    <div class="sec-head">
