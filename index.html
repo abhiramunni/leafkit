@@ -114,3 +114,46 @@ section.block{padding:44px 0 8px}
 .water-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px}
 .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
 .card-actions .btn{flex:1;justify-content:center}
+
+.linklike{font-size:13px;font-weight:700;color:var(--terra);text-decoration:underline;text-underline-offset:3px}
+/* sow strip */
+.sow-card{flex:0 0 238px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
+.sow-card h3{font-size:19px;margin:2px 0 4px}
+.sow-card .days{font-family:Fraunces,serif;font-size:26px;color:var(--terra)}
+.sow-card .days small{font-size:13px;font-family:Inter,sans-serif;color:var(--ink2)}
+.sow-card p{font-size:13.5px;color:var(--ink2);margin:6px 0 12px}
+/* split layouts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.panel h3{font-size:21px;margin-bottom:4px}
+.symptom-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.symptom{border:1px solid var(--line);border-radius:13px;padding:12px 13px;text-align:left;font-size:14px;font-weight:600;background:#fff;display:flex;gap:9px;align-items:center}
+.symptom svg{width:18px;height:18px;flex:none}
+.symptom:hover{border-color:var(--terra)}
+.symptom.active{background:#fdf0e3;border-color:var(--terra);color:var(--terra-d)}
+.diagnosis{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px}
+.diagnosis h4{font-family:Fraunces,serif;font-size:19px;margin-bottom:6px}
+.diagnosis dl{display:grid;gap:8px;font-size:14px;margin-top:10px}
+.diagnosis dt{font-weight:700;color:var(--terra);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.diagnosis dd{color:var(--ink2)}
+/* winter rules */
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:16px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow-sm)}
+.rule .n{font-family:Fraunces,serif;font-size:30px;color:var(--gold);font-weight:700;line-height:1}
+.rule h3{font-size:16.5px;margin:8px 0 5px}
+.rule p{font-size:13.5px;color:var(--ink2)}
+/* journal timeline */
+.timeline{margin-top:16px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl-item{position:relative;padding:0 0 20px 12px}
+.tl-item::before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--terra);border:3px solid var(--paper)}
+.tl-item .date{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.tl-item h4{font-size:16.5px;margin:2px 0}
+.tl-item p{font-size:14px;color:var(--ink2)}
+.tag-type{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--paper2);border:1px solid var(--line);padding:3px 8px;border-radius:99px;color:var(--ink2)}
+/* library grid */
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.lib-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
+.lib-card h3{font-size:18px}
+.lib-card .meta{margin:8px 0 10px}
+.lib-card p{font-size:13.5px;color:var(--ink2)}
