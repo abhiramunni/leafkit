@@ -560,3 +560,56 @@ function renderShelf(){
     var st=statusOf(p);
     var pct=Math.max(0,Math.min(100,Math.round((1-dueIn(p)/p.water)*100)));
     var card=el(
+      '<article class="plant-card"><div class="top"><span class="glyph">'+LEAF_SVG+'</span><span class="'+st.pill+' status">'+st.label+'</span></div>'+
+      '<div class="body"><h3>'+esc(p.name)+'</h3>'+
+      '<div class="meta"><span class="chip">'+SUN_SVG+esc(p.light)+'</span><span class="chip">'+DROP_SVG+'Every '+p.water+' days</span><span class="chip">'+esc(p.kind)+'</span></div>'+
+      '<div class="helper">Last watered '+fmtD(p.last)+' · next due '+fmtD(nextDue(p))+'</div>'+
+      '<div class="water-meter" title="Watering cycle progress"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="card-actions"><button class="btn btn-terra btn-sm" type="button" data-water="'+p.id+'">Water now</button><button class="btn btn-ghost btn-sm" type="button" data-open="'+p.id+'">Details</button></div>'+
+      '</div></article>');
+    rail.appendChild(card);
+  });
+}
+
+/* ---- render: sow ---- */
+function renderSow(){
+  var rail=$("sowRail"); rail.innerHTML="";
+  SOW.forEach(function(s){
+    var added=state.sowings.indexOf(s.name)!==-1;
+    var card=el('<article class="sow-card"><span class="eyebrow">'+esc(s.type)+' · '+esc(s.region)+'</span><h3>'+esc(s.name)+'</h3><div class="days">'+esc(s.days)+' <small>days to harvest</small></div><p>'+esc(s.note)+'</p><button class="btn '+(added?"btn-ghost":"btn-terra")+' btn-sm" type="button" data-sow="'+esc(s.name)+'">'+(added?"Added — tap to remove":"Add to my list")+'</button></article>');
+    rail.appendChild(card);
+  });
+}
+
+/* ---- render: symptoms + rules ---- */
+function renderDoctor(){
+  var grid=$("symptomGrid"); grid.innerHTML="";
+  SYMPTOMS.forEach(function(s){
+    var b=el('<button class="symptom" type="button" data-symptom="'+s.id+'">'+LEAF_SVG.replace('viewBox','data-x="1" viewBox')+'<span>'+esc(s.label)+'</span></button>');
+    grid.appendChild(b);
+  });
+}
+function showDiagnosis(id){
+  var s=null; SYMPTOMS.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return;
+  document.querySelectorAll(".symptom").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-symptom")===id); });
+  $("diagHint").textContent=s.label+" — "+s.urgency+".";
+  var box=$("diagnosis"); box.hidden=false;
+  box.innerHTML='<h4>'+esc(s.label)+'</h4><p class="helper">'+esc(s.cause)+'</p><dl>'+
+    '<div><dt>What to do</dt><dd>'+esc(s.fix)+'</dd></div>'+
+    '<div><dt>Stop it coming back</dt><dd>'+esc(s.prevent)+'</dd></div></dl>';
+}
+function renderRules(){
+  var g=$("rulesGrid"); g.innerHTML="";
+  RULES.forEach(function(r){
+    g.appendChild(el('<div class="rule"><div class="n">'+r.n+'</div><h3>'+esc(r.t)+'</h3><p>'+esc(r.p)+'</p></div>'));
+  });
+}
+
+/* ---- render: journal ---- */
+function renderJournal(){
+  var sel=$("jPlant"); sel.innerHTML="";
+  if(state.plants.length===0){ sel.appendChild(el('<option value="">No plants yet</option>')); }
+  state.plants.forEach(function(p){ sel.appendChild(el('<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>')); });
+  SOW.forEach(function(s){ if(state.sowings.indexOf(s.name)!==-1) sel.appendChild(el('<option value="'+esc(s.name)+'">'+esc(s.name)+' (sowing)</option>')); });
+  var tl=$("timeline"); tl.innerHTML="";
